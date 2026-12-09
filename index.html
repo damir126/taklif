@@ -65,7 +65,7 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height
         <radialGradient id="gld" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#d9b45a"/><stop offset="1" stop-color="#8a6420"/></radialGradient>
       </defs>
       <rect x="10" y="48" width="300" height="164" rx="10" fill="url(#vel)"/>
-      <g class="note"><rect x="34" y="40" width="252" height="120" rx="6" fill="#fbf2e6"/><text class="nt" x="160" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="26" fill="#7a0f1f">Sen +  men</text><text class="nt" x="160" y="120" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#a0606a">= bitta go'zal oqshom</text></g>
+      <g class="note"><rect x="34" y="40" width="252" height="120" rx="6" fill="#fbf2e6"/><text class="nt" x="160" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="26" fill="#7a0f1f">Sen +  men</text><text class="nt" x="160" y="120" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#a0606a">= bitta go'zal kun</text></g>
       <path d="M10 70 L160 150 L310 70 L310 212 L10 212Z" fill="url(#vel)"/>
       <path d="M10 212 L135 130 M310 212 L185 130" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
       <path d="M10 58 Q10 48 20 48 L300 48 Q310 48 310 58 L310 212 M10 58 L10 212 L310 212" fill="none" stroke="#d9b45a" stroke-width="1.5" opacity=".7"/>
@@ -147,12 +147,8 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height
 .chips.days{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:620px){.chips.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .chips.days .chip{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .dn{font:700 24px/1 "Cormorant Garamond",Georgia,serif}.dm{font-size:12px;font-weight:700;margin-top:3px;opacity:.85}
-.chips.hrs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:620px){.lb small{display:block;font-weight:600;font-size:13px;color:var(--mut);margin-top:2px}
-.chips.days{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:620px){.chips.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.chips.days .chip{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
-.dn{font:700 24px/1 "Cormorant Garamond",Georgia,serif}.dm{font-size:12px;font-weight:700;margin-top:3px;opacity:.85}
-.chips.hrs{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.chips.hrs .chip{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips.hrs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chips.hrs .chip{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;padding:6px 2px;min-height:50px}
 .chip{font:inherit;font-weight:700;font-size:15px;min-height:56px;padding:8px 10px;border-radius:14px;cursor:pointer;background:rgba(122,15,31,.35);color:var(--ink);border:1.5px solid rgba(217,180,90,.35);transition:background .2s,border-color .2s,color .2s;touch-action:manipulation}
 .chip.sel{background:linear-gradient(180deg,#f3dc9a,#d9b45a);color:#3a070f;border-color:var(--gold)}
 textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.3);border:1.5px solid rgba(217,180,90,.35);border-radius:14px;padding:14px;min-height:110px;resize:vertical}
@@ -167,7 +163,7 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
     <p class="sub" id="planSub">Yangi yil ta'tilida ko'rishamiz: qayer, qaysi kun va soat senga qulay — o'zing tanla. Qolgani mendan.</p>
     <div class="fld"><span class="lb">Qayerga boramiz?</span><div class="chips" id="where"></div></div>
     <div class="fld"><span class="lb">Qaysi kuni? <small>Yangi yil ta'tilida, 28-dekabr – 10-yanvar</small></span><div class="chips days" id="when"></div></div>
-    <div class="fld"><span class="lb">Soat nechada?</span><div class="chips hrs" id="hour"></div></div>
+    <div class="fld"><span class="lb">Soat nechada? <small>Ertalabdan kechgacha, qaysi biri qulay bo'lsa</small></span><div class="chips hrs" id="hour"></div></div>
     <div class="fld"><label for="msg">Menga bir og'iz so'z (ixtiyoriy)</label><textarea id="msg" placeholder="Masalan: faqat kechikma 😌"></textarea></div>
     <button class="btn gold send" id="send" disabled>Javobni yuborish</button>
     <div class="need" id="need">Joy, kun va soatni tanla</div>
@@ -351,7 +347,7 @@ yes.addEventListener('click',()=>accept('yes'));
 $('chance').addEventListener('click',()=>accept('chance'));
 
 /* plan form */
-const W=["Shinam kafe","Park bo'ylab sayr","Kino","Restoran"],T=["28-dekabr, Du","29-dekabr, Se","30-dekabr, Ch","31-dekabr, Pa","2-yanvar, Sh","3-yanvar, Ya","4-yanvar, Du","5-yanvar, Se","6-yanvar, Ch","7-yanvar, Pa","8-yanvar, Ju","9-yanvar, Sh","10-yanvar, Ya"],H=["16:00","17:00","18:00","19:00","20:00","21:00"];
+const W=["Shinam kafe","Park bo'ylab sayr","Kino","Restoran"],T=["28-dekabr, Du","29-dekabr, Se","30-dekabr, Ch","31-dekabr, Pa","2-yanvar, Sh","3-yanvar, Ya","4-yanvar, Du","5-yanvar, Se","6-yanvar, Ch","7-yanvar, Pa","8-yanvar, Ju","9-yanvar, Sh","10-yanvar, Ya"],H=["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00"];
 let place='',time='',hour='';
 function chips(el,arr,set){
   el.innerHTML=arr.map(a=>{const m=a.match(/^(\d+)-(\S+), (\S+)$/);return '<button type="button" class="chip">'+(m?'<b class="dn">'+m[1]+'</b><span class="dm">'+m[2]+' · '+m[3]+'</span>':a)+'</button>'}).join('');
