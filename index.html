@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Senga taklifnoma</title>
-<meta property="og:title" content="Sevaraga maxsus taklifnoma 💌">
+<meta property="og:title" content="Senga maxsus taklifnoma 💌">
 <meta property="og:description" content="Senga bitta muhim savolim bor… Och, ko'r.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#4a0812">
@@ -207,12 +207,14 @@ textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
     <div class="tmsg" id="rMsg"></div>
   </div>
   <div class="after">
-    <p id="autoMsg">Oxirgi qadam: javobingni menga Telegramda yubor 💌</p>
+    <p id="autoMsg">Javobing yuborilyapti… 💌</p>
+    <div id="manualBox" style="display:none">
     <a class="btn gold tg" id="tg" href="https://t.me/gafurov_126" target="_blank" rel="noopener">Javobni Telegramda yuborish</a>
     <div class="steps" id="manual">Tugma javobingni o'zi nusxalaydi va mening chatimni ochadi — u yerda <b>bosib tur → Qo'yish</b> qilib yubor. Yoki shu chiptani screenshot qilib tashla 😉</div>
     <button class="btn line" id="copy" style="margin-top:12px">Faqat nusxalash</button>
     <textarea class="fallback" id="fb" readonly></textarea>
     <div class="copied" id="copied"></div>
+    </div>
   </div>
 </section>
 
@@ -235,7 +237,7 @@ $('cnext').addEventListener('click',()=>{
 });
 
 /* telegram */
-const TG={token:'__BOT_TOKEN__',chat:'__CHAT_ID__'};
+const TG={token:'9228193846:AAFiMh3YGFJU0UjW5JtnpVYmiG1Eo89tNUo',chat:'5951601806'};
 const tgOn=!TG.token.startsWith('__');
 const api=m=>'https://api.telegram.org/bot'+TG.token+'/'+m;
 async function tgText(text){
@@ -250,7 +252,7 @@ async function tgPhoto(el,caption){
   const fd=new FormData();fd.append('chat_id',TG.chat);fd.append('caption',caption);fd.append('photo',blob,'javob.png');
   await fetch(api('sendPhoto'),{method:'POST',body:fd});
 }
-try{if(tgOn&&!sessionStorage.getItem('opened')){sessionStorage.setItem('opened','1');tgText("👀 Sevara taklifnomani ochdi!").catch(()=>{})}}catch(e){}
+try{if(tgOn&&!sessionStorage.getItem('opened')){sessionStorage.setItem('opened','1');tgText("👀 Taklifnoma ochildi!").catch(()=>{})}}catch(e){}
 
 /* ---------- sound: original lounge-jazz loop + soft button sounds (Web Audio) ---------- */
 const S=(()=>{
@@ -462,6 +464,7 @@ nv.addEventListener('click',e=>{if(turned){accept('yes')}else play(e)});
 let chosen='yes';
 function accept(kind){
   chosen=kind;parkNo();S.yes();
+  tgText(kind==='chance'?'😏 "Bitta shans beraman" bosildi! Hozir joy va vaqt tanlanyapti…':'❤ "Ha, albatta" bosildi! Hozir joy va vaqt tanlanyapti…').catch(()=>{});
   if(kind==='chance'){
     $('planTitle').textContent="Bitta shans — menga yetarli";
     $('planSub').textContent="Va'da beraman, uni oqlayman. Birinchi uchrashuvimizdan afsuslanmaysan.";
@@ -495,12 +498,11 @@ $('send').addEventListener('click',()=>{
   answer='Salom! Taklifnomangga javobim: Ha, uchrashamiz ❤\nQayerga: '+place+'\nKuni: '+time+'\nSoat: '+hour+(m?'\nSo\'zim: '+m:'');
   $('done').classList.add('on');burst(40);
   setTimeout(()=>$('done').scrollIntoView({behavior:'smooth'}),200);
-  const report='💌 SEVARA JAVOB BERDI!\n\nJavob: '+(chosen==='chance'?'Bitta shans beraman 😏':'Ha, albatta ❤')+'\n📍 Joy: '+place+'\n📅 Kun: '+time+'\n🕖 Soat: '+hour+(m?'\n💬 So\'zi: '+m:'')+'\n\n"Yo\'q" tugmasini '+noT+' marta bosishga urindi 😄'+(nvT?'\n"Umuman uchrashmaylik" bilan '+nvT+' marta o\'ynadi':'');
+  const report='💌 TAKLIFNOMAGA JAVOB KELDI!\n\nJavob: '+(chosen==='chance'?'Bitta shans beraman 😏':'Ha, albatta ❤')+'\n📍 Joy: '+place+'\n📅 Kun: '+time+'\n🕖 Soat: '+hour+(m?'\n💬 So\'zi: '+m:'')+'\n\n"Yo\'q" tugmasini '+noT+' marta bosishga urindi 😄'+(nvT?'\n"Umuman uchrashmaylik" bilan '+nvT+' marta o\'ynadi':'');
   tgText(report).then(()=>{
     $('autoMsg').textContent="Javobing menga yetib keldi ✅ Tez orada yozaman 😉";
-    setTimeout(()=>tgPhoto(document.querySelector('.ticket'),'Sevaraning chiptasi 🎟').catch(()=>{}),900);
   }).catch(()=>{
-    $('autoMsg').textContent="Oxirgi qadam: javobingni menga Telegramda yubor 💌";
+    $('autoMsg').textContent="Oxirgi qadam: javobingni menga Telegramda yubor 💌";$('manualBox').style.display='block';
   });
 });
 
