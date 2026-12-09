@@ -350,13 +350,21 @@ const S=(()=>{
   ['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,first,true));
   return api;
 })();
-/* background music */
-function music(){if(S.isOn())S.loop()}
+/* background music: "Gentle Glow" (Pixabay Content License), falls back to the generated jazz if it can't load */
+const song=new Audio('musiqa.mp3');song.loop=true;song.preload='auto';song.setAttribute('playsinline','');
+let songBad=false,fadeT=null,wasPlaying=false;
+song.addEventListener('error',()=>{songBad=true;if(wasPlaying&&S.isOn())S.loop()});
+function fadeTo(v,ms){clearInterval(fadeT);const st=song.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);try{song.volume=st+(v-st)*k}catch(e){}if(k>=1){clearInterval(fadeT);if(v===0)song.pause()}},50)}
+function music(){if(!S.isOn())return;wasPlaying=true;if(songBad){S.loop();return}
+  if(!song.paused)return;try{song.volume=0}catch(e){}
+  const pr=song.play();if(pr&&pr.then)pr.then(()=>fadeTo(.75,2500)).catch(()=>{});else fadeTo(.75,2500)}
+function musicOff(){fadeTo(0,500)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!song.paused)song.pause()}else if(wasPlaying&&S.isOn()&&!songBad)song.play().catch(()=>{})});
 const firstMusic=()=>{music();['click','touchend'].forEach(ev=>document.removeEventListener(ev,firstMusic,true))};
 ['click','touchend'].forEach(ev=>document.addEventListener(ev,firstMusic,true));
 const sndBtn=$('snd');
 sndBtn.addEventListener('click',e=>{e.stopPropagation();S.start();const v=S.toggle();
-  if(v)music();
+  if(v)music();else musicOff();
   sndBtn.classList.toggle('off',!v);sndBtn.setAttribute('aria-label',v?"Musiqani o'chirish":"Musiqani yoqish")});
 
 /* reveal on scroll */
