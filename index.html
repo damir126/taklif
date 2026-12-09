@@ -29,6 +29,16 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height
 </style>
 </head>
 <body>
+<style>
+.snd{position:fixed;top:26px;right:26px;z-index:70;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(28,3,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:0 0 14px;cursor:pointer;touch-action:manipulation}
+.snd i{display:block;width:4px;height:16px;border-radius:2px;background:var(--gold2);transform-origin:bottom;animation:eq 1.1s ease-in-out infinite}
+.snd i:nth-child(2){animation-delay:-.4s}.snd i:nth-child(3){animation-delay:-.75s}
+.snd.off i{animation:none;transform:scaleY(.25);opacity:.6}
+.snd.off::after{content:"";position:absolute;width:30px;height:2px;background:var(--gold2);transform:rotate(-45deg);top:21px;left:7px}
+.snd:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+</style>
+<button class="snd" id="snd" aria-label="Musiqani o'chirish"><i></i><i></i><i></i></button>
 
 <style>
 .hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
@@ -73,7 +83,7 @@ h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height
       <g class="seal" style="transform-origin:160px 138px"><circle cx="160" cy="138" r="27" fill="url(#gld)"/><circle cx="160" cy="138" r="21" fill="none" stroke="#8a6420" stroke-width="1.5" opacity=".7"/><path d="M160 150c-11-8-17-13-17-20 0-5 4-9 9-9 3 0 6 2 8 5 2-3 5-5 8-5 5 0 9 4 9 9 0 7-6 12-17 20z" fill="#7a0f1f"/></g>
     </svg>
     <button class="btn gold" id="openBtn">Muhrni och</button>
-    <div class="scrollhint">Bos, keyin pastga tushamiz</div>
+    <div class="scrollhint">🎧 Ovozni yoqib qo'y — ichkarida musiqa bor</div>
   </div>
 </header>
 
@@ -220,6 +230,7 @@ const C=["Bir marta gaplashdik, xolos — lekin ovozing hali ham qulog'imda. Bu 
 "Ishonamanki, tabassuming telefondagidan ham chiroyliroq. Tekshirib ko'raylikmi? 😉"];
 let ci=0;
 $('cnext').addEventListener('click',()=>{
+  S.chime();
   const t=$('ctext');t.style.opacity=0;
   setTimeout(()=>{ci=(ci+1)%C.length;t.textContent=C[ci];$('cnum').textContent='Kompliment '+(ci+1)+' / '+C.length;t.style.opacity=1},250);
 });
@@ -242,12 +253,92 @@ async function tgPhoto(el,caption){
 }
 try{if(tgOn&&!sessionStorage.getItem('opened')){sessionStorage.setItem('opened','1');tgText("👀 Sevara taklifnomani ochdi!").catch(()=>{})}}catch(e){}
 
+/* ---------- sound: original lounge-jazz loop + soft button sounds (Web Audio) ---------- */
+const S=(()=>{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  let c=null,master,music,sfx,verb,noise,on=true,timer=null,nextBar=0,bar=0,last={},keep=null;
+  const B=60/66; /* tempo */
+  const mtof=m=>440*Math.pow(2,(m-69)/12);
+  const P=[ /* [bass root, voicing] : Fmaj9 Am7 Dm9 Gm9 Bbmaj7 Am7 Gm9 C13sus */
+    [41,[57,60,64,67]],[45,[55,60,64,69]],[38,[53,57,60,64]],[43,[58,62,65,69]],
+    [46,[57,62,65,70]],[45,[55,60,64,69]],[43,[58,62,65,69]],[36,[58,62,65,69]]];
+  function impulse(d,k){const n=c.sampleRate*d,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const x=b.getChannelData(ch);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,k)}return b}
+  function env(g,t,a,peak,dec,sus,end){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(Math.max(peak*sus,.0001),t+a+dec);g.gain.exponentialRampToValueAtTime(.0001,end)}
+  function ep(m,t,dur,v,dest){ /* soft electric piano */
+    const f=mtof(m),o=c.createOscillator(),o2=c.createOscillator(),md=c.createOscillator(),mg=c.createGain(),g=c.createGain(),g2=c.createGain(),lp=c.createBiquadFilter();
+    o.frequency.value=f;o2.frequency.value=f*2.002;md.frequency.value=f*7;
+    mg.gain.setValueAtTime(f*.5,t);mg.gain.exponentialRampToValueAtTime(1,t+.3);md.connect(mg);mg.connect(o.frequency);
+    g2.gain.value=.16;o2.connect(g2);g2.connect(g);o.connect(g);
+    lp.type='lowpass';lp.frequency.value=2100;g.connect(lp);lp.connect(dest||music);
+    env(g,t,.012,v,.7,.35,t+dur);
+    [o,o2,md].forEach(x=>{x.start(t);x.stop(t+dur+.05)});
+  }
+  function bass(m,t,dur,v){const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='triangle';o.frequency.value=mtof(m);lp.type='lowpass';lp.frequency.value=420;o.connect(lp);lp.connect(g);g.connect(music);env(g,t,.025,v,.35,.55,t+dur);o.start(t);o.stop(t+dur+.05)}
+  function brush(t,v,len){const s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();s.buffer=noise;bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.6;s.connect(bp);bp.connect(g);g.connect(music);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+len*.4);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.start(t,Math.random());s.stop(t+len+.05)}
+  function bell(m,t,v,dur,dest){const f=mtof(m),o=c.createOscillator(),o3=c.createOscillator(),g=c.createGain(),g3=c.createGain();o.frequency.value=f;o3.frequency.value=f*3.01;g3.gain.value=.25;o3.connect(g3);g3.connect(g);o.connect(g);g.connect(dest||sfx);env(g,t,.006,v,dur*.3,.3,t+dur);o.start(t);o3.start(t);o.stop(t+dur+.05);o3.stop(t+dur+.05)}
+  function schedBar(i,t){
+    const [r,ch]=P[i%P.length],sw=B*2/3; /* swing */
+    bass(r,t,B*1.8,.16);bass(r+7,t+2*B,B*1.6,.12);
+    if(i%2)bass(r+(i%4===3?5:12),t+3*B+sw,B*.5,.07);
+    ch.forEach((m,k)=>ep(m,t+k*.018,B*3.6,.05));
+    if(Math.random()<.65)ch.slice(2).forEach((m,k)=>ep(m,t+B+sw+k*.012,B*1.2,.028));
+    brush(t+B,.022,.28);brush(t+3*B,.022,.28);brush(t+2*B+sw,.01,.18);
+    if(i%8!==7)for(let e=0;e<8;e++){ /* sparse melody */
+      if(Math.random()<.16){const pool=ch.concat(ch.map(x=>x+12)).filter(x=>x>=67&&x<=86);const m=pool[Math.floor(Math.random()*pool.length)];bell(m,t+Math.floor(e/2)*B+(e%2?sw:0),.035,1.6,music)}
+    }
+  }
+  function tick(){if(!c)return;while(nextBar<c.currentTime+.8){schedBar(bar,nextBar);nextBar+=4*B;bar++}}
+  function silentLoop(){ /* lets iPhone play sound even in silent mode */
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    try{const sr=8000,n=sr/2,buf=new ArrayBuffer(44+n*2),d=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
+      w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+      keep=new Audio(URL.createObjectURL(new Blob([buf],{type:'audio/wav'})));keep.loop=true;keep.setAttribute('playsinline','');keep.play().catch(()=>{});
+    }catch(e){}
+  }
+  function start(){
+    if(!AC)return;
+    if(!c){
+      c=new AC();master=c.createGain();master.gain.value=on?1:0;
+      const comp=c.createDynamicsCompressor();master.connect(comp);comp.connect(c.destination);
+      verb=c.createConvolver();verb.buffer=impulse(2.6,2.4);const vg=c.createGain();vg.gain.value=.32;verb.connect(vg);vg.connect(master);
+      music=c.createGain();music.gain.value=.0001;music.connect(master);music.connect(verb);
+      sfx=c.createGain();sfx.gain.value=1;sfx.connect(master);sfx.connect(verb);
+      noise=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+      silentLoop();
+      nextBar=c.currentTime+.15;music.gain.exponentialRampToValueAtTime(1.5,c.currentTime+5);
+      timer=setInterval(tick,200);tick();
+    }
+    if(c.state==='suspended'&&!document.hidden)c.resume().catch(()=>{});
+  }
+  function ok(k,gap){if(!c||!on)return false;const n=c.currentTime;if(last[k]&&n-last[k]<(gap||.08))return false;last[k]=n;return true}
+  const now=()=>c.currentTime+.01;
+  const api={
+    start,
+    isOn:()=>on,
+    toggle(){on=!on;if(!c){start();return on}const t=c.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(on?1:0,t+.4);if(keep){on?keep.play().catch(()=>{}):keep.pause()}if(on)c.resume().catch(()=>{});return on},
+    tap(){if(!ok('tap'))return;const t=now();bell(88,t,.07,.35);bell(95,t+.035,.035,.3)},
+    chime(){if(!ok('chime'))return;const t=now();bell(84,t,.06,.9);bell(91,t+.09,.05,1)},
+    open(){if(!ok('open'))return;const t=now();const s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();s.buffer=noise;bp.type='bandpass';bp.frequency.value=1600;bp.Q.value=.8;s.connect(bp);bp.connect(g);g.connect(sfx);env(g,t,.08,.07,.3,.3,t+.6);s.start(t);s.stop(t+.7);[72,76,79,84,88].forEach((m,k)=>bell(m,t+.35+k*.1,.06,1.4))},
+    dodge(){if(!ok('dodge',.12))return;const t=now(),o=c.createOscillator(),g=c.createGain(),f=520+Math.random()*160;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.3,t+.13);o.connect(g);g.connect(sfx);env(g,t,.01,.08,.1,.3,t+.22);o.start(t);o.stop(t+.25)},
+    wobble(step){if(!ok('wob',.15))return;const t=now(),o=c.createOscillator(),l=c.createOscillator(),lg=c.createGain(),g=c.createGain(),f=Math.max(260,440-step*35);o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.75,t+.45);l.frequency.value=9;lg.gain.value=f*.06;l.connect(lg);lg.connect(o.frequency);o.connect(g);g.connect(sfx);env(g,t,.02,.07,.25,.4,t+.5);o.start(t);l.start(t);o.stop(t+.55);l.stop(t+.55)},
+    yes(){if(!ok('yes',.3))return;const t=now();[65,69,72,77,81,84,89].forEach((m,k)=>bell(m,t+k*.075,.065,1.6))},
+    win(){if(!ok('win',.5))return;const t=now();[77,81,84,88,89,93].forEach((m,k)=>bell(m,t+k*.06,.06,2));[53,57,60,64].forEach(m=>ep(m,t,3,.07,sfx))}
+  };
+  document.addEventListener('visibilitychange',()=>{if(!c)return;if(document.hidden)c.suspend().catch(()=>{});else if(on)c.resume().catch(()=>{})});
+  const first=()=>{start();['click','touchend','keydown'].forEach(ev=>document.removeEventListener(ev,first,true))};
+  ['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,first,true));
+  return api;
+})();
+const sndBtn=$('snd');
+sndBtn.addEventListener('click',e=>{e.stopPropagation();S.start();const v=S.toggle();sndBtn.classList.toggle('off',!v);sndBtn.setAttribute('aria-label',v?"Musiqani o'chirish":"Musiqani yoqish")});
+
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* envelope */
 $('openBtn').addEventListener('click',()=>{
+  S.start();S.open();
   $('env').classList.add('open');
   setTimeout(()=>$('letter').scrollIntoView({behavior:'smooth'}),1100);
 });
@@ -270,9 +361,12 @@ function burst(n){
 const no=$('no'),yes=$('yes'),hint=$('hint');
 const noLines=["Bu tugma bugun dam olyapti 😌","Qo'lingdan qochdim! Yana urinib ko'r","Birinchi uchrashuvdan qo'rqma, men ham hayajondaman 🙈","Bir marta ko'rishsak, keyin o'zing hal qilasan 💫","Barmog'ing \"Ha\" tomonga burilsin","Hatto tugmalar ham tanishishimizni xohlaydi","Taslim bo'l, Sevara ❤"];
 let noT=0,ph=null;
+let lastFlee=0;
 function flee(e){
   if(e&&e.cancelable)e.preventDefault();
   if(e)e.stopPropagation();
+  const nowT=performance.now();if(nowT-lastFlee<140)return;lastFlee=nowT;
+  S.dodge();
   const ask=$('ask');let c=ask.getBoundingClientRect();
   if(!no.classList.contains('fly')){
     const r=no.getBoundingClientRect();
@@ -320,8 +414,9 @@ function play(e){
   if(fx==='jump')nv.style.transform='scale(.85) translateY(-14px) rotate(-3deg)';
   if(fx==='flip')nv.style.transform='scale(.8) rotate(180deg)';
   if(fx==='tiny')nv.style.transform='scale(.6)';
-  if(fx==='turn'){nv.style.transform='';nv.classList.add('turned');turned=true;hint.textContent="Ko'rdingmi, hatto bu tugma ham rozi bo'ldi 😏"}
+  if(fx==='turn'){S.chime();nv.style.transform='';nv.classList.add('turned');turned=true;hint.textContent="Ko'rdingmi, hatto bu tugma ham rozi bo'ldi 😏"}
   else hint.textContent="Bu tugma bosilmaydi — u faqat o'ynaydi 😌";
+  if(fx!=='turn')S.wobble(nvT);
   nvT++;grow();
 }
 nv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()});
@@ -331,7 +426,7 @@ nv.addEventListener('click',e=>{if(turned){accept('yes')}else play(e)});
 /* accept */
 let chosen='yes';
 function accept(kind){
-  chosen=kind;parkNo();
+  chosen=kind;parkNo();S.yes();
   if(kind==='chance'){
     $('planTitle').textContent="Bitta shans — menga yetarli";
     $('planSub').textContent="Va'da beraman, uni oqlayman. Birinchi uchrashuvimizdan afsuslanmaysan.";
@@ -351,13 +446,14 @@ const W=["Shinam kafe","Park bo'ylab sayr","Kino","Restoran"],T=["28-dekabr, Du"
 let place='',time='',hour='';
 function chips(el,arr,set){
   el.innerHTML=arr.map(a=>{const m=a.match(/^(\d+)-(\S+), (\S+)$/);return '<button type="button" class="chip">'+(m?'<b class="dn">'+m[1]+'</b><span class="dm">'+m[2]+' · '+m[3]+'</span>':a)+'</button>'}).join('');
-  [...el.children].forEach((b,i)=>b.addEventListener('click',()=>{[...el.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');set(arr[i]);check()}));
+  [...el.children].forEach((b,i)=>b.addEventListener('click',()=>{S.tap();[...el.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');set(arr[i]);check()}));
 }
 function check(){const ok=place&&time&&hour;$('send').disabled=!ok;$('need').textContent=ok?"Hammasi tayyor ✨":"Joy, kun va soatni tanla"}
 chips($('where'),W,v=>place=v);chips($('when'),T,v=>time=v);chips($('hour'),H,v=>hour=v);
 
 let answer='';
 $('send').addEventListener('click',()=>{
+  S.win();
   const m=$('msg').value.trim();
   $('rWhere').textContent=place;$('rWhen').textContent=time+', '+hour;
   $('rMsg').textContent=m?'«'+m+'»':'';
@@ -384,8 +480,8 @@ async function copyAns(show){
     $('copied').textContent="Pastdagi matnni nusxalab, menga Telegramda yubor (@gafurov_126)";
   }
 }
-$('tg').addEventListener('click',()=>{copyAns(false)});
-$('copy').addEventListener('click',()=>copyAns(true));
+$('tg').addEventListener('click',()=>{S.tap();copyAns(false)});
+$('copy').addEventListener('click',()=>{S.tap();copyAns(true)});
 
 window.addEventListener('resize',()=>{if(no.classList.contains('fly')){const a=$('ask');no.style.left=Math.max(10,Math.min(parseFloat(no.style.left)||0,a.clientWidth-no.offsetWidth-10))+'px';no.style.top=Math.max(10,Math.min(parseFloat(no.style.top)||0,a.clientHeight-no.offsetHeight-10))+'px'}});
 }
