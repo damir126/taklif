@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senga taklifnoma</title>
+<meta property="og:title" content="Sevaraga maxsus taklifnoma 💌">
+<meta property="og:description" content="Senga bitta muhim savolim bor… Och, ko'r.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4a0812">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, luxurious, a little cheeky
+   IDEA: a sealed velvet invitation letter with a gold wax seal
+   PICTURE: crimson envelope with gold seal that opens
+   COLOUR/TYPE: wine #2a0509, crimson #7a0f1f, ruby #b3122e, gold #d9b45a; Cormorant Garamond + Manrope
+   LAYOUT: full-screen hero, letter with poem, question card, reply form, ticket */
+:root{color-scheme:dark;--bg:#1c0306;--wine:#2a0509;--crim:#7a0f1f;--ruby:#b3122e;--gold:#d9b45a;--gold2:#f3dc9a;--ink:#f8ece4;--mut:#d8b9b0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(48px,8vw,96px) max(5vw,18px)}
+.wrap{max-width:720px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 30%,#8e1325 0%,#4a0812 55%,#1c0306 100%)}
+.hero::before{content:"";position:absolute;inset:14px;border:1px solid rgba(217,180,90,.45);border-radius:6px;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:20px;border:1px solid rgba(217,180,90,.18);border-radius:4px;pointer-events:none}
+.hero .in{position:relative;z-index:1;padding:40px 22px;display:flex;flex-direction:column;align-items:center}
+.small{font-size:14px;letter-spacing:.02em;color:var(--gold2);font-weight:700}
+.hero h1{font-size:clamp(40px,11vw,64px);margin-top:10px;color:#fff6ee}
+.hero h1 i{color:var(--gold);font-style:italic;font-weight:600}
+.env{width:min(78vw,340px);margin:26px 0 22px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+.env .flap{transform-origin:50% 22%;transition:transform .9s cubic-bezier(.6,0,.3,1)}
+.env.open .flap{transform:scaleY(-1)}
+.env .seal{transition:opacity .4s,transform .5s}
+.env.open .seal{opacity:0;transform:scale(1.4)}
+.env .note{transition:transform .9s .35s cubic-bezier(.3,1.3,.5,1)}
+.env.open .note{transform:translateY(-58px)}
+.env .nt{opacity:0;transition:opacity .4s .7s}.env.open .nt{opacity:1}
+.btn{font:inherit;font-weight:800;font-size:17px;border:0;border-radius:999px;min-height:54px;padding:0 30px;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;touch-action:manipulation}
+.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.gold{background:linear-gradient(180deg,#f3dc9a,#d9b45a 55%,#b58a2e);color:#3a070f;box-shadow:0 10px 26px -10px rgba(217,180,90,.7)}
+.gold:active{transform:scale(.96)}
+.line{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
+.scrollhint{margin-top:16px;font-size:14px;color:var(--mut)}
+</style>
+<header class="hero" id="top">
+  <div class="in">
+    <div class="small">Aziz Sevaraga · maxfiy maktub</div>
+    <h1>Senga bitta <i>taklifnoma</i> bor</h1>
+    <svg class="env" id="env" viewBox="0 0 320 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="vel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3172c"/><stop offset="1" stop-color="#5b0a17"/></linearGradient>
+        <linearGradient id="vel2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c01d36"/><stop offset="1" stop-color="#7a0f1f"/></linearGradient>
+        <radialGradient id="gld" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#d9b45a"/><stop offset="1" stop-color="#8a6420"/></radialGradient>
+      </defs>
+      <rect x="10" y="48" width="300" height="164" rx="10" fill="url(#vel)"/>
+      <g class="note"><rect x="34" y="40" width="252" height="120" rx="6" fill="#fbf2e6"/><text class="nt" x="160" y="92" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="26" fill="#7a0f1f">Sen +  men</text><text class="nt" x="160" y="120" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" fill="#a0606a">= bitta go'zal oqshom</text></g>
+      <path d="M10 70 L160 150 L310 70 L310 212 L10 212Z" fill="url(#vel)"/>
+      <path d="M10 212 L135 130 M310 212 L185 130" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+      <path d="M10 58 Q10 48 20 48 L300 48 Q310 48 310 58 L310 212 M10 58 L10 212 L310 212" fill="none" stroke="#d9b45a" stroke-width="1.5" opacity=".7"/>
+      <path class="flap" d="M12 50 L160 140 L308 50Z" fill="url(#vel2)" stroke="#d9b45a" stroke-width="1.5" stroke-linejoin="round"/>
+      <g class="seal" style="transform-origin:160px 138px"><circle cx="160" cy="138" r="27" fill="url(#gld)"/><circle cx="160" cy="138" r="21" fill="none" stroke="#8a6420" stroke-width="1.5" opacity=".7"/><path d="M160 150c-11-8-17-13-17-20 0-5 4-9 9-9 3 0 6 2 8 5 2-3 5-5 8-5 5 0 9 4 9 9 0 7-6 12-17 20z" fill="#7a0f1f"/></g>
+    </svg>
+    <button class="btn gold" id="openBtn">Muhrni och</button>
+    <div class="scrollhint">Bos, keyin pastga tushamiz</div>
+  </div>
+</header>
+
+<style>
+.letter{background:linear-gradient(180deg,#1c0306,#2a0509 40%,#1c0306)}
+.letter h2{font-size:clamp(32px,7vw,46px);color:var(--gold2)}
+.letter p{font-size:17px;color:var(--ink);margin:18px 0 0;max-width:62ch}
+.poem{margin:0;padding:28px clamp(20px,5vw,40px);border:1px solid rgba(217,180,90,.4);border-radius:14px;background:linear-gradient(160deg,rgba(122,15,31,.45),rgba(42,5,9,.6));position:relative}
+.poem::before{content:"“";position:absolute;top:-30px;left:18px;font:700 90px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.poem .st{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:clamp(21px,5.2vw,25px);line-height:1.45;color:#fff6ee}
+.poem .st+.st{margin-top:18px}
+.cnum{font-size:13px;font-weight:800;color:var(--gold)}
+.poem .st{margin-top:10px;min-height:4.4em;transition:opacity .3s}
+.cbtn{margin-top:20px;min-height:46px;font-size:15px}
+.poem .by{margin-top:18px;font-size:14px;color:var(--mut)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.vis{opacity:1;transform:none}
+</style>
+<section class="band letter" id="letter">
+  <div class="wrap reveal">
+    <div class="poem" id="comp">
+      <div class="cnum" id="cnum">Kompliment 1 / 3</div>
+      <div class="st" id="ctext">Bir marta gaplashdik, xolos — lekin ovozing hali ham qulog'imda. Bu normal holatmi? 🙈</div>
+      <button class="btn line cbtn" id="cnext">Yana bittasi ✨</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.ask{position:relative;overflow:clip;background:radial-gradient(80% 60% at 50% 0%,#5b0a17,#1c0306 70%)}
+.qcard{max-width:560px;margin:0 auto;text-align:center;padding:clamp(28px,6vw,48px) clamp(18px,5vw,40px);border-radius:22px;
+  background:linear-gradient(170deg,#7a0f1f,#3a060d);border:1px solid rgba(217,180,90,.55);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.qcard h2{font-size:clamp(34px,8.5vw,50px);color:#fff6ee}
+.qcard h2 i{color:var(--gold);font-weight:600}
+.hint{min-height:28px;margin:16px 0 4px;font-weight:700;color:var(--gold2);font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.grid .btn{width:100%;padding:0 14px;font-size:16px;line-height:1.2}
+.grid .yes{grid-column:1/-1;font-size:19px;min-height:60px}
+.no{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.never{background:rgba(0,0,0,.25);color:var(--mut);border:1.5px dashed rgba(216,185,176,.5);transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.no.fly{position:absolute;z-index:50;width:auto;transition:left .3s cubic-bezier(.3,1.5,.5,1),top .3s cubic-bezier(.3,1.5,.5,1);white-space:nowrap;background:#3a060d}
+.ph{visibility:hidden}
+@keyframes shake{0%,100%{translate:0}20%{translate:-9px}40%{translate:8px}60%{translate:-6px}80%{translate:4px}}
+.shk{animation:shake .45s}
+.never.turned{background:linear-gradient(180deg,#f3dc9a,#d9b45a 55%,#b58a2e);color:#3a070f;border:0}
+</style>
+<section class="band ask" id="ask">
+  <div class="qcard reveal">
+    <div class="small">Eng muhim savol</div>
+    <h2 style="margin-top:12px">Sevara, men bilan <i>birinchi uchrashuvga</i> chiqasanmi?</h2>
+    <div class="hint" id="hint">Yuragim javobingni kutyapti…</div>
+    <div class="grid">
+      <button class="btn gold yes" id="yes">Ha, albatta ❤</button>
+      <button class="btn line" id="chance">Bitta shans beraman</button>
+      <span id="noSlot" style="display:contents"><button class="btn no" id="no">Yo'q</button></span>
+      <button class="btn never" id="never" style="grid-column:1/-1">Umuman uchrashmaylik</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.plan{display:none;background:linear-gradient(180deg,#1c0306,#2a0509)}
+.plan.on{display:block}
+.plan h2{font-size:clamp(32px,7.5vw,46px);color:var(--gold2);text-align:center}
+.plan .sub{text-align:center;color:var(--ink);margin:14px auto 0;max-width:46ch}
+.fld{margin-top:30px}
+.fld label,.fld .lb{display:block;font-weight:800;font-size:15px;color:var(--gold2);margin-bottom:10px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:620px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lb small{display:block;font-weight:600;font-size:13px;color:var(--mut);margin-top:2px}
+.chips.days{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:620px){.chips.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chips.days .chip{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dn{font:700 24px/1 "Cormorant Garamond",Georgia,serif}.dm{font-size:12px;font-weight:700;margin-top:3px;opacity:.85}
+.chips.hrs{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:620px){.lb small{display:block;font-weight:600;font-size:13px;color:var(--mut);margin-top:2px}
+.chips.days{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:620px){.chips.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chips.days .chip{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dn{font:700 24px/1 "Cormorant Garamond",Georgia,serif}.dm{font-size:12px;font-weight:700;margin-top:3px;opacity:.85}
+.chips.hrs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.chips.hrs .chip{font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{font:inherit;font-weight:700;font-size:15px;min-height:56px;padding:8px 10px;border-radius:14px;cursor:pointer;background:rgba(122,15,31,.35);color:var(--ink);border:1.5px solid rgba(217,180,90,.35);transition:background .2s,border-color .2s,color .2s;touch-action:manipulation}
+.chip.sel{background:linear-gradient(180deg,#f3dc9a,#d9b45a);color:#3a070f;border-color:var(--gold)}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(0,0,0,.3);border:1.5px solid rgba(217,180,90,.35);border-radius:14px;padding:14px;min-height:110px;resize:vertical}
+textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.send{width:100%;margin-top:28px}
+.send:disabled{opacity:.45;cursor:default}
+.need{text-align:center;font-size:14px;color:var(--mut);margin-top:10px}
+</style>
+<section class="band plan" id="plan">
+  <div class="wrap">
+    <h2 id="planTitle">Birinchi uchrashuvimiz!</h2>
+    <p class="sub" id="planSub">Yangi yil ta'tilida ko'rishamiz: qayer, qaysi kun va soat senga qulay — o'zing tanla. Qolgani mendan.</p>
+    <div class="fld"><span class="lb">Qayerga boramiz?</span><div class="chips" id="where"></div></div>
+    <div class="fld"><span class="lb">Qaysi kuni? <small>Yangi yil ta'tilida, 28-dekabr – 10-yanvar</small></span><div class="chips days" id="when"></div></div>
+    <div class="fld"><span class="lb">Soat nechada?</span><div class="chips hrs" id="hour"></div></div>
+    <div class="fld"><label for="msg">Menga bir og'iz so'z (ixtiyoriy)</label><textarea id="msg" placeholder="Masalan: faqat kechikma 😌"></textarea></div>
+    <button class="btn gold send" id="send" disabled>Javobni yuborish</button>
+    <div class="need" id="need">Joy, kun va soatni tanla</div>
+  </div>
+</section>
+
+<style>
+.done{display:none;background:radial-gradient(80% 60% at 50% 0%,#5b0a17,#1c0306 70%);min-height:100vh;min-height:100svh}
+.done.on{display:block}
+.ticket{max-width:460px;margin:0 auto;background:#fbf2e6;color:#3a070f;border-radius:20px;padding:30px 24px;text-align:center;position:relative;box-shadow:0 40px 70px -30px rgba(0,0,0,.85);border:2px solid var(--gold)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:28px;height:28px;border-radius:50%;background:#3d0710}
+.ticket::before{left:-15px}.ticket::after{right:-15px}
+.ticket h2{font-size:clamp(32px,8vw,42px);color:#7a0f1f}
+.ticket .tag{font-size:13px;font-weight:800;color:#9a6b20}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:2px dashed #e3c9a6;text-align:left;font-weight:800}
+.row span{display:block;font-size:12px;font-weight:700;color:#a0606a}
+.row div:last-child{text-align:right}
+.tmsg{margin-top:16px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#7a0f1f;overflow-wrap:anywhere}
+.after{max-width:460px;margin:26px auto 0;text-align:center}
+.after p{margin:0 0 16px;font-weight:700;color:var(--gold2)}
+.after .btn{width:100%}
+.tg{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.steps{margin-top:12px;font-size:14px;color:var(--mut);line-height:1.5}.steps b{color:var(--gold2)}
+.copied{min-height:22px;margin-top:10px;font-size:14px;color:var(--mut)}
+.fallback{display:none;width:100%;margin-top:10px;min-height:90px}
+</style>
+<section class="band done" id="done">
+  <div class="ticket">
+    <div class="tag">Sevara taklifni qabul qildi</div>
+    <h2 style="margin-top:8px">Birinchi uchrashuv tasdiqlandi</h2>
+    <div class="row"><div><span>Qayerga</span><b id="rWhere"></b></div><div><span>Qachon</span><b id="rWhen"></b></div></div>
+    <div class="tmsg" id="rMsg"></div>
+  </div>
+  <div class="after">
+    <p id="autoMsg">Oxirgi qadam: javobingni menga Telegramda yubor 💌</p>
+    <a class="btn gold tg" id="tg" href="https://t.me/gafurov_126" target="_blank" rel="noopener">Javobni Telegramda yuborish</a>
+    <div class="steps" id="manual">Tugma javobingni o'zi nusxalaydi va mening chatimni ochadi — u yerda <b>bosib tur → Qo'yish</b> qilib yubor. Yoki shu chiptani screenshot qilib tashla 😉</div>
+    <button class="btn line" id="copy" style="margin-top:12px">Faqat nusxalash</button>
+    <textarea class="fallback" id="fb" readonly></textarea>
+    <div class="copied" id="copied"></div>
+  </div>
+</section>
+
+<div id="hearts" style="position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+
+/* compliments */
+const C=["Bir marta gaplashdik, xolos — lekin ovozing hali ham qulog'imda. Bu normal holatmi? 🙈",
+"Telefonda kulging shunchalik yoqimli ediki, uni jonli eshitish uchun har qanday kafega tayyorman.",
+"Ishonamanki, tabassuming telefondagidan ham chiroyliroq. Tekshirib ko'raylikmi? 😉"];
+let ci=0;
+$('cnext').addEventListener('click',()=>{
+  const t=$('ctext');t.style.opacity=0;
+  setTimeout(()=>{ci=(ci+1)%C.length;t.textContent=C[ci];$('cnum').textContent='Kompliment '+(ci+1)+' / '+C.length;t.style.opacity=1},250);
+});
+
+/* telegram */
+const TG={token:'__BOT_TOKEN__',chat:'__CHAT_ID__'};
+const tgOn=!TG.token.startsWith('__');
+const api=m=>'https://api.telegram.org/bot'+TG.token+'/'+m;
+async function tgText(text){
+  if(!tgOn)throw new Error('off');
+  const r=await fetch(api('sendMessage'),{method:'POST',body:new URLSearchParams({chat_id:TG.chat,text})});
+  if(!r.ok)throw new Error('tg '+r.status);
+}
+async function tgPhoto(el,caption){
+  if(!tgOn||!window.html2canvas)return;
+  const cv=await html2canvas(el,{backgroundColor:'#1c0306',scale:2,useCORS:true});
+  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+  const fd=new FormData();fd.append('chat_id',TG.chat);fd.append('caption',caption);fd.append('photo',blob,'javob.png');
+  await fetch(api('sendPhoto'),{method:'POST',body:fd});
+}
+try{if(tgOn&&!sessionStorage.getItem('opened')){sessionStorage.setItem('opened','1');tgText("👀 Sevara taklifnomani ochdi!").catch(()=>{})}}catch(e){}
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* envelope */
+$('openBtn').addEventListener('click',()=>{
+  $('env').classList.add('open');
+  setTimeout(()=>$('letter').scrollIntoView({behavior:'smooth'}),1100);
+});
+
+/* hearts */
+function burst(n){
+  const box=$('hearts'),w=window.innerWidth,h=window.innerHeight;
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');
+    d.textContent=['❤','✦','❤','♥'][i%4];
+    const s=14+Math.random()*24;
+    d.style.cssText='position:absolute;left:'+(Math.random()*w)+'px;top:'+(h+20)+'px;font-size:'+s+'px;color:'+(i%3?'#e0243f':'#d9b45a')+';transition:transform '+(1.8+Math.random()*1.4)+'s cubic-bezier(.2,.7,.3,1),opacity 3s';
+    box.appendChild(d);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform='translate('+((Math.random()-.5)*140)+'px,'+(-h*(.7+Math.random()*.5))+'px) rotate('+((Math.random()-.5)*80)+'deg)';d.style.opacity='0'}));
+    setTimeout(()=>d.remove(),3400);
+  }
+}
+
+/* No: runs away across the screen */
+const no=$('no'),yes=$('yes'),hint=$('hint');
+const noLines=["Bu tugma bugun dam olyapti 😌","Qo'lingdan qochdim! Yana urinib ko'r","Birinchi uchrashuvdan qo'rqma, men ham hayajondaman 🙈","Bir marta ko'rishsak, keyin o'zing hal qilasan 💫","Barmog'ing \"Ha\" tomonga burilsin","Hatto tugmalar ham tanishishimizni xohlaydi","Taslim bo'l, Sevara ❤"];
+let noT=0,ph=null;
+function flee(e){
+  if(e&&e.cancelable)e.preventDefault();
+  if(e)e.stopPropagation();
+  const ask=$('ask');let c=ask.getBoundingClientRect();
+  if(!no.classList.contains('fly')){
+    const r=no.getBoundingClientRect();
+    ph=document.createElement('span');ph.className='btn no ph';ph.textContent="Yo'q";
+    no.parentNode.insertBefore(ph,no);
+    ask.appendChild(no);no.classList.add('fly');
+    no.style.left=(r.left-c.left)+'px';no.style.top=(r.top-c.top)+'px';void no.offsetWidth;
+  }
+  const bw=no.offsetWidth,bh=no.offsetHeight,yr=yes.getBoundingClientRect(),pad=14,
+        y={left:yr.left-c.left,right:yr.right-c.left,top:yr.top-c.top,bottom:yr.bottom-c.top};
+  /* stay within the part of the section that is on screen */
+  const top0=Math.max(pad,-c.top+pad),bot0=Math.min(c.height,window.innerHeight-c.top)-bh-pad;
+  let x,t,k=0;
+  do{x=pad+Math.random()*Math.max(1,c.width-bw-pad*2);t=top0+Math.random()*Math.max(1,bot0-top0);k++}
+  while(k<40&&x<y.right+12&&x+bw>y.left-12&&t<y.bottom+12&&t+bh>y.top-12);
+  no.style.left=x+'px';no.style.top=t+'px';
+  hint.textContent=noLines[noT%noLines.length];noT++;
+  grow();
+}
+function grow(){const s=Math.min(1+(noT+nvT)*.02,1.1);yes.style.transform='scale('+s+')'}
+no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee()});
+no.addEventListener('touchstart',flee,{passive:false});
+no.addEventListener('pointerdown',flee);
+no.addEventListener('click',flee);
+function parkNo(){if(no.classList.contains('fly')){no.classList.remove('fly');no.style.left=no.style.top='';if(ph){ph.replaceWith(no);ph=null}}no.style.display='none'}
+
+/* Never: plays tricks, then gives up */
+const nv=$('never');
+const nvSteps=[
+ ["Rostdanmi? 🥺","shake"],
+ ["Yuragim chirsillab ketdi…","shrink"],
+ ["Qayta o'ylab ko'r…","jump"],
+ ["kaylmashartshcu numumU","flip"],
+ ["Kuchim qolmadi…","tiny"],
+ ["Mayli, uchrashamiz ❤","turn"]
+];
+let nvT=0,turned=false;
+function play(e){
+  if(turned)return;
+  if(e&&e.cancelable)e.preventDefault();
+  const [txt,fx]=nvSteps[Math.min(nvT,nvSteps.length-1)];
+  nv.textContent=txt;nv.classList.remove('shk');void nv.offsetWidth;
+  if(fx==='shake')nv.classList.add('shk');
+  if(fx==='shrink')nv.style.transform='scale(.88)';
+  if(fx==='jump')nv.style.transform='scale(.85) translateY(-14px) rotate(-3deg)';
+  if(fx==='flip')nv.style.transform='scale(.8) rotate(180deg)';
+  if(fx==='tiny')nv.style.transform='scale(.6)';
+  if(fx==='turn'){nv.style.transform='';nv.classList.add('turned');turned=true;hint.textContent="Ko'rdingmi, hatto bu tugma ham rozi bo'ldi 😏"}
+  else hint.textContent="Bu tugma bosilmaydi — u faqat o'ynaydi 😌";
+  nvT++;grow();
+}
+nv.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()});
+nv.addEventListener('touchstart',e=>{if(!turned)play(e)},{passive:false});
+nv.addEventListener('click',e=>{if(turned){accept('yes')}else play(e)});
+
+/* accept */
+let chosen='yes';
+function accept(kind){
+  chosen=kind;parkNo();
+  if(kind==='chance'){
+    $('planTitle').textContent="Bitta shans — menga yetarli";
+    $('planSub').textContent="Va'da beraman, uni oqlayman. Birinchi uchrashuvimizdan afsuslanmaysan.";
+  }else{
+    $('planTitle').textContent="Birinchi uchrashuvimiz!";
+    $('planSub').textContent="Yangi yil ta'tilida ko'rishamiz: qayer, qaysi kun va soat senga qulay — o'zing tanla. Qolgani mendan.";
+  }
+  hint.textContent="Javobing yuragimni isitdi ❤";
+  $('plan').classList.add('on');burst(36);
+  setTimeout(()=>$('plan').scrollIntoView({behavior:'smooth'}),250);
+}
+yes.addEventListener('click',()=>accept('yes'));
+$('chance').addEventListener('click',()=>accept('chance'));
+
+/* plan form */
+const W=["Shinam kafe","Park bo'ylab sayr","Kino","Restoran"],T=["28-dekabr, Du","29-dekabr, Se","30-dekabr, Ch","31-dekabr, Pa","2-yanvar, Sh","3-yanvar, Ya","4-yanvar, Du","5-yanvar, Se","6-yanvar, Ch","7-yanvar, Pa","8-yanvar, Ju","9-yanvar, Sh","10-yanvar, Ya"],H=["16:00","17:00","18:00","19:00","20:00","21:00"];
+let place='',time='',hour='';
+function chips(el,arr,set){
+  el.innerHTML=arr.map(a=>{const m=a.match(/^(\d+)-(\S+), (\S+)$/);return '<button type="button" class="chip">'+(m?'<b class="dn">'+m[1]+'</b><span class="dm">'+m[2]+' · '+m[3]+'</span>':a)+'</button>'}).join('');
+  [...el.children].forEach((b,i)=>b.addEventListener('click',()=>{[...el.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');set(arr[i]);check()}));
+}
+function check(){const ok=place&&time&&hour;$('send').disabled=!ok;$('need').textContent=ok?"Hammasi tayyor ✨":"Joy, kun va soatni tanla"}
+chips($('where'),W,v=>place=v);chips($('when'),T,v=>time=v);chips($('hour'),H,v=>hour=v);
+
+let answer='';
+$('send').addEventListener('click',()=>{
+  const m=$('msg').value.trim();
+  $('rWhere').textContent=place;$('rWhen').textContent=time+', '+hour;
+  $('rMsg').textContent=m?'«'+m+'»':'';
+  answer='Salom! Taklifnomangga javobim: Ha, uchrashamiz ❤\nQayerga: '+place+'\nKuni: '+time+'\nSoat: '+hour+(m?'\nSo\'zim: '+m:'');
+  $('done').classList.add('on');burst(40);
+  setTimeout(()=>$('done').scrollIntoView({behavior:'smooth'}),200);
+  const report='💌 SEVARA JAVOB BERDI!\n\nJavob: '+(chosen==='chance'?'Bitta shans beraman 😏':'Ha, albatta ❤')+'\n📍 Joy: '+place+'\n📅 Kun: '+time+'\n🕖 Soat: '+hour+(m?'\n💬 So\'zi: '+m:'')+'\n\n"Yo\'q" tugmasini '+noT+' marta bosishga urindi 😄'+(nvT?'\n"Umuman uchrashmaylik" bilan '+nvT+' marta o\'ynadi':'');
+  tgText(report).then(()=>{
+    $('autoMsg').textContent="Javobing menga yetib keldi ✅ Tez orada yozaman 😉";
+    setTimeout(()=>tgPhoto(document.querySelector('.ticket'),'Sevaraning chiptasi 🎟').catch(()=>{}),900);
+  }).catch(()=>{
+    $('autoMsg').textContent="Oxirgi qadam: javobingni menga Telegramda yubor 💌";
+  });
+});
+
+async function copyAns(show){
+  try{
+    if(!navigator.clipboard)throw 0;
+    await navigator.clipboard.writeText(answer);
+    $('copied').textContent="Javob nusxalandi! Chatga qo'yib yubor 💌";
+  }catch(err){
+    const fb=$('fb');fb.style.display='block';fb.value=answer;
+    if(show){fb.focus();fb.select()}
+    $('copied').textContent="Pastdagi matnni nusxalab, menga Telegramda yubor (@gafurov_126)";
+  }
+}
+$('tg').addEventListener('click',()=>{copyAns(false)});
+$('copy').addEventListener('click',()=>copyAns(true));
+
+window.addEventListener('resize',()=>{if(no.classList.contains('fly')){const a=$('ask');no.style.left=Math.max(10,Math.min(parseFloat(no.style.left)||0,a.clientWidth-no.offsetWidth-10))+'px';no.style.top=Math.max(10,Math.min(parseFloat(no.style.top)||0,a.clientHeight-no.offsetHeight-10))+'px'}});
+}
+</script>
+</body>
+</html>
